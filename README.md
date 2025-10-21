@@ -38,7 +38,7 @@ This backend provides a robust REST API for a sample e-commerce platform with:
 
 ### 1️⃣ Clone Repository
 ```bash
-git clone https://github.com/<your-username>/node_js_backend_assessment.git
+git clone https://github.com/masanisunil/node_js_backend_assessment.git
 cd node_js_backend_assessment
 ```
 
@@ -260,7 +260,7 @@ This project is part of a **technical assessment** and provided for educational 
 
 ## 👨‍💻 Author
 
-**Your Name Here**  
+**Masani Sunil Kumar**  
 💼 Full Stack Developer — React | Django | Flask | Node.js  
-📧 your.email@example.com  
-🌐 [LinkedIn Profile](https://linkedin.com/in/yourprofile)
+📧 sunil.m0711@gmail.com  
+
