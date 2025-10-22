@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "E-Commerce Backend API Collection (Final + Validation Fixes)",
-    "_postman_id": "ecommerce-final-validation-2025",
-    "description": "Final Postman collection for E-Commerce Backend Assessment with clean validation handling and sample requests.",
+    "name": "E-Commerce Backend API Collection (Professional Final Version)",
+    "_postman_id": "ecommerce-professional-2025",
+    "description": "Professional Postman collection for Node.js Backend Assessment - includes admin, customer, product, store, cart, and Razorpay order APIs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -16,23 +16,10 @@
             "value": "application/json"
           }
         ],
-        "url": {
-          "raw": "http://localhost:3000/api/auth/admin/register",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "auth",
-            "admin",
-            "register"
-          ]
-        },
+        "url": "http://localhost:3000/api/auth/admin/register",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Super Admin\",\n  \"email\": \"superadmin@example.com\",\n  \"password\": \"Secure@123\"\n}"
+          "raw": "{\n  \"name\": \"Admin Two\",\n  \"email\": \"admin2@gmail.com\",\n  \"password\": \"admin456\"\n}"
         }
       }
     },
@@ -46,23 +33,10 @@
             "value": "application/json"
           }
         ],
-        "url": {
-          "raw": "http://localhost:3000/api/auth/admin/login",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "auth",
-            "admin",
-            "login"
-          ]
-        },
+        "url": "http://localhost:3000/api/auth/admin/login",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"email\": \"superadmin@example.com\",\n  \"password\": \"Secure@123\"\n}"
+          "raw": "{\n  \"email\": \"admin2@gmail.com\",\n  \"password\": \"admin456\"\n}"
         }
       }
     },
@@ -80,57 +54,10 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": {
-          "raw": "http://localhost:3000/api/admin/brands",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "admin",
-            "brands"
-          ]
-        },
+        "url": "http://localhost:3000/api/admin/brands",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Asus\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Brand - Get (Pagination)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{adminToken}}"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:3000/api/admin/brands?page=1&limit=5",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "admin",
-            "brands"
-          ],
-          "query": [
-            {
-              "key": "page",
-              "value": "1"
-            },
-            {
-              "key": "limit",
-              "value": "5"
-            }
-          ]
+          "raw": "{\n  \"name\": \"Dell\"\n}"
         }
       }
     },
@@ -148,57 +75,10 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": {
-          "raw": "http://localhost:3000/api/admin/categories",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "admin",
-            "categories"
-          ]
-        },
+        "url": "http://localhost:3000/api/admin/categories",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Laptops\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Category - Get (Pagination)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{adminToken}}"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:3000/api/admin/categories?page=1&limit=5",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "admin",
-            "categories"
-          ],
-          "query": [
-            {
-              "key": "page",
-              "value": "1"
-            },
-            {
-              "key": "limit",
-              "value": "5"
-            }
-          ]
+          "raw": "{\n  \"name\": \"Ultrabooks\"\n}"
         }
       }
     },
@@ -216,72 +96,148 @@
             "value": "Bearer {{adminToken}}"
           }
         ],
-        "url": {
-          "raw": "http://localhost:3000/api/products",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "products"
-          ]
-        },
+        "url": "http://localhost:3000/api/products",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Zenbook Pro 14\",\n  \"sku\": \"ASUS-ZP14\",\n  \"description\": \"Asus Zenbook Pro 14 OLED laptop\",\n  \"price\": 129999,\n  \"brandId\": 3,\n  \"categoryIds\": [\n    2\n  ]\n}"
+          "raw": "{\n  \"name\": \"Dell XPS 14\",\n  \"sku\": \"DELL-XPS-14-2025\",\n  \"description\": \"Sleek ultrabook with Intel Core Ultra processor\",\n  \"price\": 114999,\n  \"brandId\": 2,\n  \"categoryIds\": [\n    2\n  ]\n}"
         }
       }
     },
     {
-      "name": "Product - Get All (Pagination & Search)",
+      "name": "Product - Get All",
       "request": {
         "method": "GET",
-        "url": {
-          "raw": "http://localhost:3000/api/products?page=1&limit=5&search=Zenbook",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "products"
-          ],
-          "query": [
-            {
-              "key": "page",
-              "value": "1"
-            },
-            {
-              "key": "limit",
-              "value": "5"
-            },
-            {
-              "key": "search",
-              "value": "Zenbook"
-            }
-          ]
+        "url": "http://localhost:3000/api/products"
+      }
+    },
+    {
+      "name": "Customer - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/auth/customer/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"ravi.kumar@gmail.com\",\n  \"password\": \"ravi123\",\n  \"address\": \"456 Main Street\",\n  \"lat\": 17.385,\n  \"lng\": 78.4867\n}"
         }
       }
     },
     {
-      "name": "Product - Get By ID",
+      "name": "Customer - Login",
       "request": {
-        "method": "GET",
-        "url": {
-          "raw": "http://localhost:3000/api/products/2",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "products",
-            "2"
-          ]
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/auth/customer/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ravi.kumar@gmail.com\",\n  \"password\": \"ravi123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Cart - Add Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customerToken}}"
+          }
+        ],
+        "url": "http://localhost:3000/api/customer/cart",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 2,\n  \"quantity\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Store - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "http://localhost:3000/api/stores",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"HYD01\",\n  \"contact\": \"9876543210\",\n  \"lat\": 17.385,\n  \"lng\": 78.4867\n}"
+        }
+      }
+    },
+    {
+      "name": "Store - Nearby",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/stores/nearby",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lat\": 17.385,\n  \"lng\": 78.4867\n}"
+        }
+      }
+    },
+    {
+      "name": "Order - Create (Razorpay)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customerToken}}"
+          }
+        ],
+        "url": "http://localhost:3000/api/orders/create"
+      }
+    },
+    {
+      "name": "Order - Webhook (Test)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-razorpay-signature",
+            "value": "<test_signature>"
+          }
+        ],
+        "url": "http://localhost:3000/api/orders/webhook",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event\": \"payment.captured\",\n  \"payload\": {\n    \"payment\": {\n      \"entity\": {\n        \"id\": \"pay_TESTXPS14_ABC\",\n        \"amount\": 11499900,\n        \"status\": \"captured\",\n        \"order_id\": \"order_TESTXPS14_ABC\"\n      }\n    }\n  }\n}"
         }
       }
     }
